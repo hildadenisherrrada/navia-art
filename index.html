@@ -322,6 +322,12 @@ body.entered header .brand{opacity:1;transform:translateY(0)}
 .rv{transition:opacity .85s ease,transform .85s cubic-bezier(.2,.65,.25,1)}
 @media(prefers-reduced-motion:reduce){#intro::before,.hero video,header .brand,.card,.card .ph img,.rv{animation:none!important;transition:none!important;transform:none!important}body:not(.entered) header .brand{opacity:1}.hero video{opacity:1}}
 #celebrations .track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;gap:14px}#celebrations .track .card{width:100%;min-width:0;max-width:none}#celebrations .track .card:nth-child(-n+2){border-color:#d9b77c}#celebrations .track .card:nth-child(-n+2) .ph img{object-position:center} @media(min-width:900px){#celebrations .track{grid-template-columns:repeat(4,minmax(0,1fr))}} 
+
+/* Natural light catalogue */
+:root{--bg:#f5efe7;--bg2:#f0e7dc;--card:#fffaf5;--cream:#352b24;--muted:#68594c;--gold:#805f3c;--gold2:#674a30;--line:rgba(128,95,60,.22)}
+body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{background:rgba(245,239,231,.98)}
+.season-banner{display:block;min-height:0;background:var(--card)}.season-banner img{position:relative;inset:auto;width:100%;height:auto;max-height:650px;object-fit:contain;transform:none}.season-banner:after{display:none}.season-banner .txt{padding:24px}.season-banner h2,.season-banner h2 em,.season-banner p,.season-banner .eyebrow{color:var(--cream)}
+.card .ph img,.fc .f img,.mimi img,.gal img{filter:none}.card{box-shadow:0 4px 14px rgba(60,40,20,.06)}.badge:not(.sold-out){background:#fffaf5;color:#493728;backdrop-filter:none}.glass,.step{background:var(--card)}.dock{background:rgba(255,250,245,.97)}.pill,.dock a.w{background:#e9d9c3;color:#352b24;border-color:#b79a79;box-shadow:none}.pill:hover{box-shadow:none}.rv{opacity:1;transform:none}.hero video{opacity:1}
 </style>
 
 <style>#sachets{scroll-margin-top:90px;background:#e9d9c3}#sachetsShowcase{max-width:100%;} @media(min-width:860px){#sachetsShowcase{height:1400px}}</style>
