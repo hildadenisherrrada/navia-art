@@ -87,8 +87,29 @@ header.solid{background:rgba(13,9,7,.78);backdrop-filter:blur(14px);-webkit-back
 #menu a:nth-child(2){transition-delay:.05s}#menu a:nth-child(3){transition-delay:.1s}#menu a:nth-child(4){transition-delay:.15s}#menu a:nth-child(5){transition-delay:.2s}
 #menu .close{position:absolute;top:16px;right:18px}
 
+/* ---------- hero video ---------- */
+.hero{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:16px;
+  padding:86px 22px 14px;
+  background:radial-gradient(ellipse at 50% 45%,var(--card),var(--bg) 75%);
+}
+.hero-frame{
+  width:min(100%, 380px, max(210px, calc((100svh - 165px) * .5625)));
+  aspect-ratio:9/16;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:24px;
+  box-shadow:0 14px 42px rgba(60,40,20,.16);
+}
+.hero video{width:100%;height:100%;object-fit:contain}
+.scroll-cue{text-align:center;font-size:10px;letter-spacing:.45em;color:var(--gold2)}
+.scroll-cue i{display:block;width:1px;height:20px;margin:6px auto 0;background:linear-gradient(var(--gold),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
 /* Featured new arrival */
-#top{padding-top:76px}
 #new-arrival .row-head{justify-content:center;text-align:center}
 #new-arrival .track{justify-content:center}
 #new-arrival .card.feature .ph{aspect-ratio:1}
@@ -366,6 +387,14 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
 </nav>
 
 <main id="top">
+  <section class="hero">
+    <div class="hero-frame">
+      <video id="heroVid" src="hero.mp4" poster="img/hero-poster.webp" muted playsinline loop preload="metadata"></video>
+    </div>
+    <a class="pill" href="https://navia-art.myshopify.com/" target="_blank" rel="noopener" aria-label="Shop Navia Art candles online">Shop Navia Art</a>
+    <div class="scroll-cue">SCROLL<i></i></div>
+  </section>
+
 
   <!-- HERO VIDEO -->
   <div class="marquee" aria-hidden="true"><div>Candles that don't look like candles <span>✦</span> Sculpted by hand <span>✦</span> 100% soy <span>✦</span> Small batches in Iowa <span>✦</span> One-of-a-kind gifts <span>✦</span> Candles that don't look like candles <span>✦</span> Sculpted by hand <span>✦</span> 100% soy <span>✦</span> Small batches in Iowa <span>✦</span> One-of-a-kind gifts <span>✦</span></div></div>
@@ -529,13 +558,17 @@ function igniteSound(){const a=ac();if(!a)return;const t=a.currentTime;
 document.addEventListener('click',e=>{if(e.target.closest('.card,.pill,.icon-btn,.fc,#sign,.dock a,#menu a,.x,.sound,.skip'))clickSound()},true);
 
 /* Introduction: light on tap; skip enters immediately. Session flag only after entry. */
+const heroVideo=$('#heroVid');
 const introSessionKey='navia-intro-sparks-v2';
+heroVideo.defaultPlaybackRate=1.5;
+heroVideo.playbackRate=1.5;
 let entered=false;
 function completeEntry(){
   $('#intro').classList.add('gone');
   document.body.classList.remove('locked');
   document.body.classList.add('entered');
   try{sessionStorage.setItem(introSessionKey,'1')}catch(e){}
+  heroVideo.play().catch(()=>{});
 }
 function enter(skipAnimation=false){
   if(entered)return;
@@ -546,7 +579,7 @@ function enter(skipAnimation=false){
 }
 $('#candle').addEventListener('click',()=>enter());
 $('#skip').addEventListener('click',()=>enter(true));
-try{if(sessionStorage.getItem(introSessionKey)==='1'){entered=true;$('#intro').remove();document.body.classList.remove('locked');document.body.classList.add('entered')}}catch(e){}
+try{if(sessionStorage.getItem(introSessionKey)==='1'){entered=true;$('#intro').remove();document.body.classList.remove('locked');document.body.classList.add('entered');heroVideo.play().catch(()=>{})}}catch(e){}
 
 /* glow follows finger */
 const glow=$('#glow');
