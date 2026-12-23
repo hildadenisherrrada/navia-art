@@ -351,6 +351,18 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
 
 .card .ph img[src="img/campeon-0.webp"],
 .gal img[src="img/campeon-0.webp"]{filter:brightness(1.12)}
+/* Purchase information: compact, native disclosure */
+.purchase-info{margin-top:22px;border-top:1px solid var(--line)}
+.purchase-info details{border-bottom:1px solid var(--line)}
+.purchase-info summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:9px 0;font-size:14px;font-weight:600;cursor:pointer;list-style:none;color:var(--cream)}
+.purchase-info summary::-webkit-details-marker{display:none}
+.purchase-info summary:after{content:"+";font-size:20px;font-weight:400;color:var(--gold2)}
+.purchase-info details[open] summary:after{content:"−"}
+.purchase-info .purchase-copy{font-size:13px;line-height:1.65;padding:0 0 14px;color:var(--cream)}
+.purchase-info .purchase-copy a,.policy-links a{text-decoration:underline;text-underline-offset:3px}
+.purchase-info summary:focus-visible,.policy-links a:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.policy-links{display:flex;flex-wrap:wrap;gap:10px 18px;border-top:1px solid var(--line);margin-top:24px;padding-top:18px;font-size:13px;color:var(--cream)}
+
 </style>
 
 <style>#sachets{scroll-margin-top:90px;background:#e9d9c3}#sachetsShowcase{max-width:100%;} @media(min-width:860px){#sachetsShowcase{height:1400px}}</style>
@@ -535,6 +547,7 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
       <a href="#why">Why Navia?</a>
       <a href="https://www.instagram.com/naviamimi_luz/" target="_blank" rel="noopener">Instagram · @naviamimi_luz</a>
     </nav>
+    <div class="policy-links" aria-label="Shopify store policies"><a href="https://navia-art.myshopify.com/policies/shipping-policy" target="_blank" rel="noopener">Shipping &amp; delivery</a><a href="https://navia-art.myshopify.com/policies/refund-policy" target="_blank" rel="noopener">Returns &amp; refunds</a><a href="https://navia-art.myshopify.com/policies/privacy-policy" target="_blank" rel="noopener">Privacy</a></div>
     <small>© 2026 Navia Art · North Liberty, Iowa</small>
   </div>
 </footer>
@@ -635,7 +648,11 @@ function openSheet(i){const p=ITEMS[i];
   sin.innerHTML=`<button class="x" id="sx" aria-label="Close">×</button><div class="gal" id="gal">${p.imgs.map(s=>s.endsWith('.mp4')?`<video src="${s}" muted loop playsinline autoplay preload="metadata"></video>`:`<img src="${s}" alt="${esc(p.name)}">`).join('')}</div>${p.imgs.length>1?`<div class="dots">${p.imgs.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div>`:''}
   <div class="sheet-body"><span class="eyebrow">${p.label}</span><h3>${esc(p.name)}</h3><div class="pr">${p.soldOut?'Sold out':p.price||((p.shopify||p.stripe)?'Price shown at checkout':'Message me for the price')}</div><p>${esc(p.desc)}</p>
   <div class="tags"><span>Hand-sculpted</span><span>Small batch</span><span>Made in Iowa</span></div>
-  <div class="sheet-actions">${p.soldOut?'<p class="sold-out-note" role="status">This arrangement is sold out and is no longer available to order.</p>':(p.shopify||p.stripe)?`<a class="pill" href="${p.shopify||p.stripe}" target="_blank" rel="noopener">${esc(p.buyLabel||'✦ Buy now')}</a><a class="pill ghost" href="${p.wa}" target="_blank" rel="noopener">Ask on WhatsApp</a>`:`<a class="pill" href="${p.wa}" target="_blank" rel="noopener">✦ Order on WhatsApp</a>`}</div></div>`;
+  <div class="sheet-actions">${p.soldOut?'<p class="sold-out-note" role="status">This arrangement is sold out and is no longer available to order.</p>':(p.shopify||p.stripe)?`<a class="pill" href="${p.shopify||p.stripe}" target="_blank" rel="noopener">${esc(p.buyLabel||'✦ Buy now')}</a><a class="pill ghost" href="${p.wa}" target="_blank" rel="noopener">Ask on WhatsApp</a>`:`<a class="pill" href="${p.wa}" target="_blank" rel="noopener">✦ Order on WhatsApp</a>`}</div><div class="purchase-info">
+<details><summary>Shipping &amp; pickup</summary><div class="purchase-copy">Shipping rates are shown at Shopify checkout. For direct orders or local pickup in North Liberty, Iowa, please contact us before paying. <a href="https://navia-art.myshopify.com/policies/shipping-policy" target="_blank" rel="noopener">Shipping policy</a>.</div></details>
+<details><summary>Returns &amp; damaged orders</summary><div class="purchase-copy">For Shopify orders, eligible unused items may be returned within 14 days of delivery; custom orders are excluded from change-of-mind returns. If an item arrives damaged or incorrect, contact us with photos and your order number. <a href="https://navia-art.myshopify.com/policies/refund-policy" target="_blank" rel="noopener">Return policy</a>.</div></details>
+<details><summary>Handmade with care</summary><div class="purchase-copy">Small variations in color, shape and details are part of handmade work. Ask us for product-specific care instructions before use.</div></details>
+</div></div>`;
   sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');document.body.classList.add('locked');
   $('#sx').onclick=closeSheet;$('#sx').focus();
   const g=$('#gal'),dots=sin.querySelectorAll('.dots i');g.addEventListener('scroll',()=>{const k=Math.round(g.scrollLeft/g.clientWidth);dots.forEach((d,j)=>d.classList.toggle('on',j===k))},{passive:true});}
