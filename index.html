@@ -366,7 +366,8 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
 </style>
 
 <style>#sachets{scroll-margin-top:90px;background:#e9d9c3}#sachetsShowcase{max-width:100%;} @media(min-width:860px){#sachetsShowcase{height:1400px}}</style>
-<script>addEventListener("message",function(e){const frame=document.getElementById("sachetsShowcase");if(frame&&e.origin===location.origin&&e.source===frame.contentWindow&&e.data&&e.data.type==="navia-sachets-height"&&Number.isFinite(e.data.height)&&e.data.height>0&&e.data.height<10000){frame.style.height=Math.ceil(e.data.height)+"px"}});</script><style>#gifts .card[data-i="0"] .ph{aspect-ratio:1055/1440;background:#e9ded0}#gifts .card[data-i="0"] .ph img{object-fit:contain;object-position:center;transform:none!important}</style></head>
+<script>addEventListener("message",function(e){const frame=document.getElementById("sachetsShowcase");if(frame&&e.origin===location.origin&&e.source===frame.contentWindow&&e.data&&e.data.type==="navia-sachets-height"&&Number.isFinite(e.data.height)&&e.data.height>0&&e.data.height<10000){frame.style.height=Math.ceil(e.data.height)+"px"}});</script><style>#gifts .card[data-i="0"] .ph{aspect-ratio:1055/1440;background:#e9ded0}#gifts .card[data-i="0"] .ph img{object-fit:contain;object-position:center;transform:none!important}#menu{overflow-y:auto;justify-content:safe center;padding-top:24px;padding-bottom:24px}#menu a{font-size:clamp(24px,3.7vh,38px);line-height:1.25;padding-top:0;padding-bottom:0}
+</style></head>
 <body class="locked">
 <div id="glow"></div>
 
@@ -414,6 +415,7 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
   <a href="#why">Why Navia?</a>
   <a href="#founder">Meet Mimi</a>
   <a href="#order">How to Order</a>
+  <a href="#shipping-returns">Shipping &amp; Returns</a>
 </nav>
 
 <main id="top">
@@ -529,6 +531,19 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
       </div>
     </div>
   </section>
+
+  <section class="order" id="shipping-returns" style="padding-top:30px">
+    <div class="wrap">
+      <span class="eyebrow rv">Good to know</span>
+      <h2 class="rv">Shipping &amp; returns</h2>
+      <div class="steps">
+        <div class="step rv"><h5>$8 flat shipping</h5><p>Standard U.S. shipping on orders from our online shop. <strong>Free on orders of $70 or more.</strong> For direct orders or local pickup in North Liberty, Iowa, please message me before paying.</p></div>
+        <div class="step rv"><h5>14 days to return</h5><p>For online shop orders, unused items in their original condition can be returned within 14 days of delivery. Custom, used or burned pieces cannot be returned for a change of mind.</p></div>
+        <div class="step rv"><h5>Arrived damaged?</h5><p>Email <a href="mailto:hhildadenis@gmail.com" style="text-decoration:underline;overflow-wrap:anywhere">hhildadenis@gmail.com</a> with your order number and photos of the piece and its box. We will work with you to make it right.</p></div>
+      </div>
+      <div class="policy-links" style="margin-top:22px"><a href="https://navia-art.myshopify.com/policies/shipping-policy" target="_blank" rel="noopener">Full shipping policy</a><a href="https://navia-art.myshopify.com/policies/refund-policy" target="_blank" rel="noopener">Full refund policy</a></div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -545,6 +560,7 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
   <a href="#melts">Wax Melts</a>
   <a href="#sachets">Wax Sachets</a>
       <a href="#why">Why Navia?</a>
+      <a href="#shipping-returns">Shipping &amp; Returns</a>
       <a href="https://www.instagram.com/naviamimi_luz/" target="_blank" rel="noopener">Instagram · @naviamimi_luz</a>
     </nav>
     <div class="policy-links" aria-label="Shopify store policies"><a href="https://navia-art.myshopify.com/policies/shipping-policy" target="_blank" rel="noopener">Shipping &amp; delivery</a><a href="https://navia-art.myshopify.com/policies/refund-policy" target="_blank" rel="noopener">Returns &amp; refunds</a><a href="https://navia-art.myshopify.com/policies/privacy-policy" target="_blank" rel="noopener">Privacy</a></div>
@@ -649,7 +665,7 @@ function openSheet(i){const p=ITEMS[i];
   <div class="sheet-body"><span class="eyebrow">${p.label}</span><h3>${esc(p.name)}</h3><div class="pr">${p.soldOut?'Sold out':p.price||((p.shopify||p.stripe)?'Price shown at checkout':'Message me for the price')}</div><p>${esc(p.desc)}</p>
   <div class="tags"><span>Hand-sculpted</span><span>Small batch</span><span>Made in Iowa</span></div>
   <div class="sheet-actions">${p.soldOut?'<p class="sold-out-note" role="status">This arrangement is sold out and is no longer available to order.</p>':(p.shopify||p.stripe)?`<a class="pill" href="${p.shopify||p.stripe}" target="_blank" rel="noopener">${esc(p.buyLabel||'✦ Buy now')}</a><a class="pill ghost" href="${p.wa}" target="_blank" rel="noopener">Ask on WhatsApp</a>`:`<a class="pill" href="${p.wa}" target="_blank" rel="noopener">✦ Order on WhatsApp</a>`}</div><div class="purchase-info">
-<details><summary>Shipping &amp; pickup</summary><div class="purchase-copy">Shipping rates are shown at Shopify checkout. For direct orders or local pickup in North Liberty, Iowa, please contact us before paying. <a href="https://navia-art.myshopify.com/policies/shipping-policy" target="_blank" rel="noopener">Shipping policy</a>.</div></details>
+<details><summary>Shipping &amp; pickup</summary><div class="purchase-copy">Online shop orders ship for a flat $8 in the U.S., and orders of $70 or more ship free. For direct orders or local pickup in North Liberty, Iowa, please contact us before paying. <a href="https://navia-art.myshopify.com/policies/shipping-policy" target="_blank" rel="noopener">Shipping policy</a>.</div></details>
 <details><summary>Returns &amp; damaged orders</summary><div class="purchase-copy">For Shopify orders, eligible unused items may be returned within 14 days of delivery; custom orders are excluded from change-of-mind returns. If an item arrives damaged or incorrect, contact us with photos and your order number. <a href="https://navia-art.myshopify.com/policies/refund-policy" target="_blank" rel="noopener">Return policy</a>.</div></details>
 <details><summary>Handmade with care</summary><div class="purchase-copy">Small variations in color, shape and details are part of handmade work. Ask us for product-specific care instructions before use.</div></details>
 </div></div>`;
