@@ -776,17 +776,18 @@ function clickSound(){const a=ac();if(!a)return;const t=a.currentTime;
 function igniteSound(){const a=ac();if(!a)return;const t=a.currentTime;
   /* match strike */
   const n=a.createBufferSource();n.buffer=noiseBuf(a,.3);const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2600;bp.Q.value=.8;
-  const g1=a.createGain();g1.gain.setValueAtTime(.0001,t);g1.gain.exponentialRampToValueAtTime(.35,t+.02);g1.gain.exponentialRampToValueAtTime(.0001,t+.28);
+  const g1=a.createGain();g1.gain.setValueAtTime(.0001,t);g1.gain.exponentialRampToValueAtTime(.2,t+.03);g1.gain.exponentialRampToValueAtTime(.0001,t+.28);
   n.connect(bp).connect(g1).connect(a.destination);n.start(t);
   /* flame whoosh */
   const w=a.createBufferSource();w.buffer=noiseBuf(a,1.4);const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(300,t+.15);lp.frequency.exponentialRampToValueAtTime(1400,t+.55);lp.frequency.exponentialRampToValueAtTime(500,t+1.3);
-  const g2=a.createGain();g2.gain.setValueAtTime(.0001,t+.15);g2.gain.exponentialRampToValueAtTime(.28,t+.45);g2.gain.exponentialRampToValueAtTime(.0001,t+1.35);
+  const g2=a.createGain();g2.gain.setValueAtTime(.0001,t+.15);g2.gain.exponentialRampToValueAtTime(.2,t+.45);g2.gain.exponentialRampToValueAtTime(.0001,t+1.35);
   w.connect(lp).connect(g2).connect(a.destination);w.start(t+.15);
+  /* soft wick crackle */
+  for(const[d,v]of[[.75,.05],[.98,.03],[1.12,.045],[1.45,.025],[1.7,.03]]){const c=a.createBufferSource(),f=a.createBiquadFilter(),q=a.createGain();c.buffer=noiseBuf(a,.03);f.type='bandpass';f.frequency.value=1800;f.Q.value=1.2;q.gain.setValueAtTime(v,t+d);q.gain.exponentialRampToValueAtTime(.0001,t+d+.028);c.connect(f).connect(q).connect(a.destination);c.start(t+d)}
   /* warm glow tone */
   const o=a.createOscillator(),g3=a.createGain();o.type='sine';o.frequency.setValueAtTime(220,t+.4);o.frequency.exponentialRampToValueAtTime(330,t+1.6);
   g3.gain.setValueAtTime(.0001,t+.4);g3.gain.exponentialRampToValueAtTime(.06,t+.8);g3.gain.exponentialRampToValueAtTime(.0001,t+2.2);
   o.connect(g3).connect(a.destination);o.start(t+.4);o.stop(t+2.3)}
-document.addEventListener('click',e=>{if(e.target.closest('.card,.pill,.icon-btn,.fc,#sign,.dock a,#menu a,.x,.sound,.skip'))clickSound()},true);
 
 /* Introduction: light on tap; skip enters immediately. It shows on every visit. */
 const heroVideo=$('#heroVid');
