@@ -409,6 +409,20 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
 .straight{position:absolute;z-index:6;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:13px 16px;font-size:14px;color:#efe3c8;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#efe3c877;white-space:nowrap;text-shadow:0 1px 8px #000}.opening .straight{opacity:0}
 .ways{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}.ways a{min-height:46px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fffaf3;font-size:15px;color:#3b2f22}.ways a:first-child{background:#3a2a1e;color:#f7ecd9;border-color:#3a2a1e}#come-in,#rows .row{scroll-margin-top:0}#sachets{scroll-margin-top:0!important}
 .hero .what{text-align:center;font-size:15px;line-height:1.4;color:#5d4d3b;margin:0 0 12px}
+.glade{position:relative;z-index:2;overflow:hidden;margin:60px 0 0;padding:104px 20px 90px;text-align:center;color:#f7eedb;background:radial-gradient(ellipse at 50% 46%,#45572c,#1d2f19 45%,#0d160d 85%)}
+.lf{position:absolute;pointer-events:none}.la{width:330px;left:-150px;bottom:-70px;transform:rotate(6deg)}.lb{width:300px;right:-140px;top:-60px;transform:scaleX(-1) rotate(-22deg)}
+.gf{position:absolute;z-index:2;width:64px;left:9%;top:24px;filter:drop-shadow(0 0 16px #ffe2a0cc);animation:hover 5s ease-in-out infinite alternate}@keyframes hover{to{transform:translate(16px,14px) rotate(5deg)}}
+.motes{position:absolute;inset:0}.motes i{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff6da 0 14%,#ffd98088 34%,transparent 70%);animation:mote 4s ease-in-out infinite alternate}@keyframes mote{from{opacity:.1}to{opacity:.9;transform:translateY(-16px)}}
+.glade-in{position:relative;z-index:3;max-width:760px;margin:0 auto}.glade h2{font-family:var(--serif);font-weight:500;font-size:clamp(48px,13vw,84px);line-height:.95}.glade h2 em{color:#f3cf8a;display:block}
+.orbs{display:flex;justify-content:center;gap:clamp(10px,3vw,34px);margin:46px 0 34px}
+.orb{display:flex;flex-direction:column;align-items:center;gap:14px;width:104px;color:#efe3c8;font-size:14px;line-height:1.3}
+.orb b{display:grid;place-items:center;width:98px;height:98px;border-radius:50%;font-weight:300;font-size:38px;letter-spacing:-.02em;color:#fbeed0;border:1px solid #f3dba477;background:radial-gradient(circle at 34% 26%,#ffffff40,#ffffff0d 42%,#f3cf8a1c 100%);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,background .5s,color .4s}.orb svg{width:42px;display:block}
+.orb[aria-selected=true] b{color:#4a2f10;border-color:#fff2cf;background:radial-gradient(circle at 42% 36%,#fffaf0,#ffe6ad 52%,#f0bd62);box-shadow:0 0 26px #ffd98aaa,0 0 80px #ffc96088;transform:scale(1.12)}.orb[aria-selected=true] span{color:#fff6de}
+.orb:focus-visible{outline:2px solid #fff2cf;outline-offset:6px;border-radius:20px}
+.answers{display:grid;max-width:400px;margin:0 auto}.ans{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s,visibility .45s}.ans.on{visibility:visible;opacity:1;transform:none}
+.ans p{font-size:23px;font-weight:500;line-height:1.3;color:#fffaf0;text-wrap:balance}.ans small{display:block;margin:14px 0 8px;font-size:15px;line-height:1.6;color:#dfd6bd}.ans a{display:inline-block;padding:12px 6px;font-size:15px;color:#f6d999;text-decoration:underline;text-underline-offset:5px}
+@media(min-width:900px){.glade{padding:110px 20px 110px}#autumn{padding-top:90px}.la{width:560px;left:-90px}.lb{width:520px;right:-80px}.gf{width:104px;left:21%;top:84px}.orb{width:150px;font-size:16px}.orb b{width:136px;height:136px;font-size:54px}.orb svg{width:58px}.answers{max-width:480px}.ans p{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.gf,.motes i{animation:none}}
 #new-arrival{scroll-margin-top:-24px}
 .arrive::after{content:"";position:absolute;inset:0 0 auto;height:130vh;z-index:5;pointer-events:none;background:radial-gradient(circle at 50% 42vh,#fffaf0,#ffe7b4 45%,#f3d195);animation:lightOut 1.9s ease-out both}@keyframes lightOut{to{opacity:0}}
 .arrive h2:not(.second),.arrive .leaf,.arrive .lead,.arrive .vine{animation:gardenIn 1.5s .35s cubic-bezier(.2,.7,.2,1) backwards}.arrive #gardenCard{animation:gardenOut 1.9s .5s cubic-bezier(.2,.75,.2,1) backwards}
@@ -637,16 +651,21 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
     </div>
   </section>
 
-  <section class="order" id="shipping-returns" style="padding-top:30px">
-    <div class="wrap">
-      <span class="eyebrow rv">Good to know</span>
-      <h2 class="rv">Shipping &amp; returns</h2>
-      <div class="steps">
-        <div class="step rv"><h5>$8 flat shipping</h5><p>Standard U.S. shipping on orders from our online shop. <strong>Free on orders of $70 or more.</strong> For direct orders or local pickup in North Liberty, Iowa, please message me before paying.</p></div>
-        <div class="step rv"><h5>14 days to return</h5><p>For online shop orders, unused items in their original condition can be returned within 14 days of delivery. Custom, used or burned pieces cannot be returned for a change of mind.</p></div>
-        <div class="step rv"><h5>Arrived damaged?</h5><p>Email <a href="mailto:hhildadenis@gmail.com" style="text-decoration:underline;overflow-wrap:anywhere">hhildadenis@gmail.com</a> with your order number and photos of the piece and its box. We will work with you to make it right.</p></div>
+  <section class="glade" id="shipping-returns" aria-labelledby="gladeT">
+    <img class="lf la" src="img/fern-1.webp" alt="" loading="lazy"><img class="lf lb" src="img/fern-0.webp" alt="" loading="lazy">
+    <span class="motes" aria-hidden="true"></span><img class="gf" src="img/fairy-1.webp" alt="" loading="lazy">
+    <div class="glade-in">
+      <h2 id="gladeT">On its way <em>to you</em></h2>
+      <div class="orbs" role="tablist" aria-label="Shipping and returns">
+        <button class="orb" role="tab" id="orb0" aria-controls="ans0" aria-selected="true"><b>$8</b><span>Shipping</span></button>
+        <button class="orb" role="tab" id="orb1" aria-controls="ans1" aria-selected="false" tabindex="-1"><b>14</b><span>Days to return</span></button>
+        <button class="orb" role="tab" id="orb2" aria-controls="ans2" aria-selected="false" tabindex="-1"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.400 3.500 9.300A4.600 4.600 0 0 1 12 6.900a4.600 4.600 0 0 1 8.500 2.400c0 6.100-8.500 11.200-8.500 11.200Z" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round"/></svg></b><span>If it breaks</span></button>
       </div>
-      <div class="policy-links" style="margin-top:22px"><a href="https://navia-art.myshopify.com/policies/shipping-policy" target="_blank" rel="noopener">Full shipping policy</a><a href="https://navia-art.myshopify.com/policies/refund-policy" target="_blank" rel="noopener">Full refund policy</a></div>
+      <div class="answers">
+        <div class="ans on" role="tabpanel" id="ans0" aria-labelledby="orb0"><p>Free when you spend $70 or more.</p><small>One flat price in the U.S. for online shop orders. For direct orders or local pickup in North Liberty, Iowa, please message me before paying.</small><a href="https://navia-art.myshopify.com/policies/shipping-policy" target="_blank" rel="noopener">Full shipping policy</a></div>
+        <div class="ans" role="tabpanel" id="ans1" aria-labelledby="orb1"><p>Changed your mind? Send it back.</p><small>Online shop orders, unused and in original condition, within 14 days of delivery. Custom, used or burned pieces cannot be returned for a change of mind.</small><a href="https://navia-art.myshopify.com/policies/refund-policy" target="_blank" rel="noopener">Full refund policy</a></div>
+        <div class="ans" role="tabpanel" id="ans2" aria-labelledby="orb2"><p>We will work with you to make it right.</p><small>Email your order number and photos of the piece and its box.</small><a href="mailto:hhildadenis@gmail.com">hhildadenis@gmail.com</a></div>
+      </div>
     </div>
   </section>
   <section class="trunk" id="christmas-trunk">
@@ -844,6 +863,10 @@ document.querySelectorAll('.path').forEach((sec,si)=>{const g=sec.querySelector(
 const meltsRow=document.getElementById('melts'); const sachetsSection=document.getElementById('sachets'); if(sachetsSection)$('#path-2026').after(sachetsSection);
 /* seasons rest at the end: autumn first, then the Christmas trunk */
 $('#christmas-trunk').before($('#autumn'));
+
+$('.motes').innerHTML=[...Array(46)].map(()=>{const z=5+Math.random()**2*15;return `<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${3+Math.random()*5}s;animation-delay:-${Math.random()*8}s"></i>`}).join('');
+/* shipping lights: tap one, read one short answer */
+{const o=[...document.querySelectorAll('.orb')],pick=(n,f)=>{o.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===n));b.tabIndex=i===n?0:-1;$('#ans'+i).classList.toggle('on',i===n)});if(f)o[n].focus()};o.forEach((b,i)=>{b.onclick=()=>pick(i);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick((i+d+3)%3,true)}}})}
 
 let lastProductTrigger=null;
 document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c){lastProductTrigger=c;openSheet(+c.dataset.i)}});
