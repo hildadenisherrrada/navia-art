@@ -813,7 +813,7 @@ $('#candle').addEventListener('click',()=>enter());
 $('#skip').addEventListener('click',()=>enter(true));
 
 /* The fern path has its own guitar piece, made for Navia Art. It plays only there, and only for visitors who lit the candle. */
-{const sec=$('#journey'),btn=$('#tune'),U='audio/fern-guitar.mp3?2';let file=null,buf=null,node=null,gain=null,on=true,busy=false;
+{const sec=$('#journey'),btn=$('#tune'),U='audio/fern-guitar.mp3?3';let file=null,buf=null,node=null,gain=null,on=true,busy=false;
 try{on=localStorage.getItem('naviaTune')!=='off'}catch(e){}
 const load=()=>file||(file=fetch(U).then(q=>{if(!q.ok)throw 0;return q.arrayBuffer()}).catch(()=>{file=null}));
 const here=()=>{const b=sec.getBoundingClientRect();return b.top<innerHeight*.45&&b.bottom>innerHeight*.55&&!document.hidden};
