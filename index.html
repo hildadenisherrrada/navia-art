@@ -390,7 +390,7 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
 .stones{list-style:none;display:grid;gap:52px;max-width:420px;margin:70px auto 0}.stones li{font-size:16.5px;color:#e6d0ae;text-shadow:0 1px 12px #000}.stones b{display:block;font-family:var(--serif);font-weight:500;font-size:36px;line-height:1.05;margin-bottom:8px;color:#f7ead6}
 .come-in{text-align:center;padding-top:80px}.come-in h2{font-family:var(--serif);font-weight:500;font-size:clamp(44px,11vw,84px);line-height:1}.come-in h2 em{color:var(--gold2)}.come-in p{color:var(--muted);margin-top:12px}
 .trunk{margin:0;position:relative;z-index:2;background:#4a1b1d;color:#f7ead6;padding:0 0 70px}.trunk .wrap{padding:0 22px}.trunk-box{position:relative;overflow:hidden;text-align:center;margin:0 -22px;padding:0 24px 20px}.trunk-box>*:not(.snow){position:relative;z-index:2}.trunk-box img{width:calc(100% + 48px);max-width:none;margin:0 -24px 34px;height:min(112vw,620px);object-fit:cover;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent);z-index:1!important}
-.trunk-box .eyebrow{color:#f0d3a0;letter-spacing:.2em}.trunk-box h3{font-family:var(--serif);font-weight:500;font-size:clamp(46px,12vw,86px);line-height:.95;margin:14px 0 16px}.trunk-box h3 em{color:#f0d3a0}.trunk-box p{max-width:400px;margin:0 auto 26px}#trunkIn{margin-top:20px}#trunkIn[hidden]{display:none}#trunkIn h4{font-family:var(--serif);font-weight:500;font-size:34px;margin:34px 0 14px}#trunkIn .card{color:var(--cream)}
+.trunk-box .eyebrow{color:#f0d3a0;letter-spacing:.2em}.trunk-box h3{font-family:var(--serif);font-weight:500;font-size:clamp(46px,12vw,86px);line-height:.95;margin:14px 0 16px}.trunk-box h3 em{color:#f0d3a0}.trunk-box p{max-width:400px;margin:0 auto 26px}#trunkIn{margin-top:20px}#trunkIn[hidden]{display:none}#trunkIn>h4{font-family:var(--serif);font-weight:500;font-size:34px;margin:34px 0 14px}#trunkIn .card{color:var(--cream)}
 #sachets{margin-top:0}
 #menu{overflow-y:auto;justify-content:safe center;padding-top:24px;padding-bottom:24px}#menu a{font-size:clamp(23px,3.5vh,38px);line-height:1.25;padding-top:0;padding-bottom:0}
 /* The fern path */
@@ -454,7 +454,6 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
   <a href="#path-2027">New Creations 2027</a>
   <a href="#exclusive">Exclusive</a>
   <a href="#collection">The Collection</a>
-  <a href="#autumn">Autumn</a>
   <a href="#drinks">Drink Candles</a>
   <a href="#sweets">Sweet Treats</a>
   <a href="#melts">Wax Melts</a>
@@ -464,6 +463,7 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
   <a href="#founder">Meet Mimi</a>
   <a href="#order">How to Order</a>
   <a href="#shipping-returns">Shipping &amp; Returns</a>
+  <a href="#autumn">Autumn</a>
   <a href="#christmas-trunk">The Christmas Trunk</a>
 </nav>
 
@@ -663,7 +663,6 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
   <a href="#journey">The Fern Path</a>
   <a href="#path-2027">New Creations 2027</a>
       <a href="#collection">The Collection</a>
-  <a href="#autumn">Autumn</a>
   <a href="#drinks">Drink Candles</a>
   <a href="#sweets">Sweet Treats</a>
   <a href="#melts">Wax Melts</a>
@@ -672,6 +671,7 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
   
       <a href="#why">Why Navia?</a>
       <a href="#shipping-returns">Shipping &amp; Returns</a>
+      <a href="#autumn">Autumn</a>
       <a href="#christmas-trunk">The Christmas Trunk</a>
       <a href="https://www.instagram.com/naviamimi_luz/" target="_blank" rel="noopener">Instagram · @naviamimi_luz</a>
     </nav>
@@ -832,6 +832,8 @@ document.querySelectorAll('.path').forEach((sec,si)=>{const g=sec.querySelector(
   size();addEventListener('load',size);let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0){w0=innerWidth;size()}});new ResizeObserver(()=>{if(Math.abs(sec.clientHeight-H)>4)size()}).observe(sec);
   new IntersectionObserver(e=>{const n=e[0].isIntersecting;if(n&&!on){on=true;requestAnimationFrame(draw)}on=n}).observe(sec);if(still)addEventListener('scroll',()=>requestAnimationFrame(draw),{passive:true})});
 const meltsRow=document.getElementById('melts'); const sachetsSection=document.getElementById('sachets'); if(sachetsSection)$('#path-2026').after(sachetsSection);
+/* seasons rest at the end: autumn first, then the Christmas trunk */
+$('#christmas-trunk').before($('#autumn'));
 
 let lastProductTrigger=null;
 document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c){lastProductTrigger=c;openSheet(+c.dataset.i)}});
