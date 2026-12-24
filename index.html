@@ -418,6 +418,7 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
   </div>
   <button class="skip" id="skip" type="button">Skip animation</button>
 </div>
+<script>document.getElementById('candle').addEventListener('click',function(){window.naviaTap=window.naviaTap||'light';document.getElementById('intro').classList.add('igniting');this.classList.add('lit')});document.getElementById('skip').addEventListener('click',function(){window.naviaTap='skip'});</script>
 
 <header id="hdr">
   <a class="brand" href="#top"><img src="img/logo.webp" alt="Navia Art logo"><span>Navia Art</span></a>
@@ -699,9 +700,8 @@ function igniteSound(){const a=ac();if(!a)return;const t=a.currentTime;
   o.connect(g3).connect(a.destination);o.start(t+.4);o.stop(t+2.3)}
 document.addEventListener('click',e=>{if(e.target.closest('.card,.pill,.icon-btn,.fc,#sign,.dock a,#menu a,.x,.sound,.skip'))clickSound()},true);
 
-/* Introduction: light on tap; skip enters immediately. Session flag only after entry. */
+/* Introduction: light on tap; skip enters immediately. It shows on every visit. */
 const heroVideo=$('#heroVid');
-const introSessionKey='navia-intro-sparks-v2';
 heroVideo.defaultPlaybackRate=1.5;
 heroVideo.playbackRate=1.5;
 let entered=false;
@@ -709,7 +709,6 @@ function completeEntry(){
   $('#intro').classList.add('gone');
   document.body.classList.remove('locked');
   document.body.classList.add('entered');
-  try{sessionStorage.setItem(introSessionKey,'1')}catch(e){}
   heroVideo.play().catch(()=>{});
 }
 function enter(skipAnimation=false){
@@ -721,7 +720,8 @@ function enter(skipAnimation=false){
 }
 $('#candle').addEventListener('click',()=>enter());
 $('#skip').addEventListener('click',()=>enter(true));
-try{if(sessionStorage.getItem(introSessionKey)==='1'){entered=true;$('#intro').remove();document.body.classList.remove('locked');document.body.classList.add('entered');heroVideo.play().catch(()=>{})}}catch(e){}
+/* the candle can be lit before the page finishes loading */
+if(window.naviaTap)enter(window.naviaTap==='skip');
 
 /* glow follows finger */
 const glow=$('#glow');
