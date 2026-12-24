@@ -392,8 +392,9 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
 @media(max-width:600px){.path .wrap{padding:0 40px}.path .lead,.path .whisper{max-width:285px}.path .wrap{padding:0 30px}}
 .path#path-2027{padding-bottom:80px;margin-bottom:0}.path #exclusive{margin-top:44px}.walk{height:470px;display:flex;align-items:center;justify-content:center}.walk p{font-family:var(--serif);font-style:italic;font-size:32px;line-height:1.2;color:#ffe9ae;text-shadow:0 0 18px #14302b,0 0 6px #14302b}
 .bulb,.spark{animation:tw 3.4s ease-in-out infinite}@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
-.welcome{margin:60px -30px 0}.welcome .yr{display:block;font-family:var(--serif);font-size:84px;line-height:1;color:#f1d79a;text-shadow:0 0 34px #f1d79a88}.welcome h3{font-family:var(--serif);font-weight:500;font-size:clamp(36px,9vw,58px);line-height:1.05;margin:6px 0 4px}.welcome h3 em{color:#f1d79a}.welcome p{font-family:var(--serif);font-style:italic;font-size:23px;color:#f3eadb;margin-bottom:18px}.welcome svg{display:block;width:min(100%,460px);margin:0 auto}
+.welcome{margin:60px -30px 0}.welcome .yr{display:block;font-family:var(--serif);font-size:84px;line-height:1;color:#f1d79a;text-shadow:0 0 34px #f1d79a88}.welcome h3{font-family:var(--serif);font-weight:500;font-size:clamp(31px,8vw,58px);line-height:1.05;margin:6px 0 4px}.welcome h3 em{color:#f1d79a}.welcome p{font-family:var(--serif);font-style:italic;font-size:23px;color:#f3eadb;margin-bottom:18px}.welcome svg{display:block;width:min(100%,460px);margin:0 auto}
 .come-in{text-align:center;padding-top:64px}.come-in h2{font-family:var(--serif);font-weight:500;font-size:clamp(40px,9vw,68px);line-height:1.05}.come-in h2 em{color:var(--gold2)}.come-in p{color:var(--muted);margin-top:10px}
+.cover{width:calc(100% - 44px);max-width:460px;height:auto;margin:0 auto 34px;border-radius:18px;box-shadow:0 0 70px #f1d79a55,0 26px 60px #000a}
 </style></head>
 <body class="locked">
 <div id="glow"></div>
@@ -491,7 +492,7 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
       <div class="buds" id="buds"></div>
       <p class="whisper" id="whisper" role="status">&nbsp;</p>
       <div class="welcome">
-        <span class="yr">2027</span>
+        <img class="cover" src="img/art-of-light-2027.webp" width="1080" height="1351" alt="Navia Art 2027, The Art of Light: two hands holding a lit Navia Art candle" loading="lazy">
         <h3>Welcome to my <em>home</em></h3>
         <p>Bienvenido a mi casa</p>
       </div>
@@ -785,7 +786,7 @@ function grow(){document.querySelectorAll('.path').forEach((sec,si)=>{const g=se
     for(let i=0;i<34;i++){const z=.5+R()*1.1;o+=`<path class="spark" style="animation-delay:${-R()*5}s" d="M0 -8Q1 -1 8 0Q1 1 0 8Q-1 1 -8 0Q-1 -1 0 -8Z" fill="#ffe9ae" transform="translate(${R()*W} ${t-20+R()*(hh+40)}) scale(${z})"/>`}}
   const wk=sec.querySelector('.walk'),wt=wk?wk.offsetTop+(wk.offsetParent===sec?0:wk.offsetParent.offsetTop):0;
   const we=sec.querySelector('.welcome'),wl=we?we.offsetTop+(we.offsetParent===sec?0:we.offsetParent.offsetTop):0;
-  const spots=si?[[58,60,'right'],[H*.5,46,'left']]:[[96,78,'right'],[212,48,'left'],[wt+40,92,'left'],[wt+95,58,'right'],[wt+270,50,'left'],[wt+330,84,'right'],[wl-10,56,'left'],[wl+150,66,'right']];spots.forEach(([t,w,sd2],i)=>{f+=`<span class="fairy${sd2=='left'?' b':''}" style="${sd2}:${sd2=='left'?13:15}%;top:${t}px;width:${w}px;animation-delay:${-i*3}s">${FAIRY}</span>`});
+  const spots=si?[[58,60,'right'],[H*.5,46,'left']]:[[96,78,'right'],[212,48,'left'],[wt+40,92,'left'],[wt+95,58,'right'],[wt+270,50,'left'],[wt+330,84,'right'],[wl-70,54,'left'],[wl-104,72,'right']];spots.forEach(([t,w,sd2],i)=>{f+=`<span class="fairy${sd2=='left'?' b':''}" style="${sd2}:${sd2=='left'?13:15}%;top:${t}px;width:${w}px;animation-delay:${-i*3}s">${FAIRY}</span>`});
   o=`<defs><radialGradient id="bg"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient></defs>`+o;g.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${o}</svg>${f}`})}
 scene();grow();addEventListener('load',grow);let gw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==gw){gw=innerWidth;scene();grow()}});
 if('ResizeObserver' in window){let t;const ro=new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(grow,250)});document.querySelectorAll('.path .wrap').forEach(x=>ro.observe(x))}
