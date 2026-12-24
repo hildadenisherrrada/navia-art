@@ -394,7 +394,7 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
 #sachets{margin-top:0}
 #menu{overflow-y:auto;justify-content:safe center;padding-top:24px;padding-bottom:24px}#menu a{font-size:clamp(23px,3.5vh,38px);line-height:1.25;padding-top:0;padding-bottom:0}
 /* The fern path */
-.journey{position:relative;z-index:2;height:560vh;margin:0;background:#0c150c}.journey.still{height:auto}
+.journey{position:relative;z-index:2;height:290vh;margin:0;background:#0c150c}.journey.still{height:auto}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(70% 46% at 50% 55%,#24361c,#111d10 55%,#0a120a)}
 .walking .dock{opacity:0;pointer-events:none;transition:opacity .3s}
 .door{position:absolute;left:50%;top:58%;width:max(120vw,min(860px,86vh));max-width:none;transform:translate(-50%,-50%) scale(.34);opacity:.3;-webkit-mask:radial-gradient(50% 50% at 50% 50%,#000 66%,transparent 100%);mask:radial-gradient(50% 50% at 50% 50%,#000 66%,transparent 100%);will-change:transform}@media(min-width:700px){.door{width:min(980px,112vh)}}
@@ -792,7 +792,7 @@ function star(px,py,s,a){x.save();x.translate(px,py);x.globalAlpha=a;x.globalCom
 function fairy(i,px,py,h,a,t){const m=FA[i%2];if(!m.complete||a<.01)return;const w=h*m.width/m.height,b=Math.sin(t*1.5+i*2)*h*.05,tilt=Math.sin(t*1.1+i)*.07;x.save();x.translate(px,py+b);x.rotate(tilt);x.globalCompositeOperation='lighter';x.globalAlpha=a*.42;x.drawImage(glow,-h*.95,-h*.95,h*1.9,h*1.9);x.globalCompositeOperation='source-over';x.globalAlpha=a;const f=.93+.07*Math.sin(t*26+i);x.scale(f,1);x.drawImage(m,-w/2,-h/2,w,h);x.scale(1/f,1);
   const q=i%2?-1:1,hx=q*w*.47,hy=-h*(i%2?.46:.30),wx=hx+q*h*.17,wy=hy-h*.17;x.strokeStyle='rgba(255,240,205,.95)';x.lineWidth=Math.max(1.200,h*.013);x.lineCap='round';x.beginPath();x.moveTo(hx-q*h*.02,hy+h*.02);x.lineTo(wx,wy);x.stroke();x.restore();
   const c=Math.cos(tilt),n=Math.sin(tilt),gx=px+wx*c-wy*n,gy=py+b+wx*n+wy*c;star(gx,gy,h*(.095+.03*Math.sin(t*5+i)),a);if(Math.random()<.6*a)trail.push({x:gx,y:gy,vx:(Math.random()-.5)*.7-q*.1,vy:Math.random()*.5,l:1,r:.6+Math.random()*1.7})}
-function draw(ms){if(!on)return;const t=ms/1000,b=sec.getBoundingClientRect(),raw=still?1:clamp(-b.top/(b.height-H));cp+=(raw-cp)*(still?1:.14);const p=cp;
+function draw(ms){if(!on)return;const t=ms/1000,b=sec.getBoundingClientRect(),raw=still?1:clamp(-b.top/((b.height-H)*.75));cp+=(raw-cp)*(still?1:.075);const p=cp;
   const cam=p*11.4,arr=ease(.62,.93,p);
   door.style.transform=`translate(-50%,-50%) scale(${.34+.10*ease(0,.6,p)+.56*arr})`;door.style.opacity=.30+.70*ease(.15,.85,p);
   x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);const B=Math.min(W,H*.9),hor=H*.56;
