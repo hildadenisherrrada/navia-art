@@ -460,11 +460,11 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
   <a href="#melts">Wax Melts</a>
   <a href="#sachets">Wax Sachets</a>
   <a href="#path-2026">2026 · The Roots</a>
-  <a href="#christmas-trunk">The Christmas Trunk</a>
   <a href="#why">Why Navia?</a>
   <a href="#founder">Meet Mimi</a>
   <a href="#order">How to Order</a>
   <a href="#shipping-returns">Shipping &amp; Returns</a>
+  <a href="#christmas-trunk">The Christmas Trunk</a>
 </nav>
 
 <main id="top">
@@ -533,19 +533,6 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
     </div>
   </section>
 
-  <section class="trunk" id="christmas-trunk">
-    <div class="wrap">      
-      <div class="trunk-box">
-        <div class="snow" id="snow"></div>
-        <img src="img/christmas-suitcase.webp" alt="An open suitcase with handmade Christmas candles by Navia Art" loading="lazy">
-        <span class="eyebrow">Kept with care until next year</span>
-        <h3>The <em>Christmas</em> Trunk</h3>
-        <p>The holidays are resting here. Containers, ornaments, gift sets and wax melts, all in one place. Open it whenever you miss them.</p>
-        <button class="pill" id="trunkBtn" type="button" aria-expanded="false" aria-controls="trunkIn">Open the trunk</button>
-      </div>
-      <div id="trunkIn" hidden></div>
-          </div>
-  </section>
 
   <section class="season" id="home">
     <div class="wrap">
@@ -652,6 +639,19 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
       <div class="policy-links" style="margin-top:22px"><a href="https://navia-art.myshopify.com/policies/shipping-policy" target="_blank" rel="noopener">Full shipping policy</a><a href="https://navia-art.myshopify.com/policies/refund-policy" target="_blank" rel="noopener">Full refund policy</a></div>
     </div>
   </section>
+  <section class="trunk" id="christmas-trunk">
+    <div class="wrap">      
+      <div class="trunk-box">
+        <div class="snow" id="snow"></div>
+        <img src="img/christmas-suitcase.webp" alt="An open suitcase with handmade Christmas candles by Navia Art" loading="lazy">
+        <span class="eyebrow">Kept with care until next year</span>
+        <h3>The <em>Christmas</em> Trunk</h3>
+        <p>The holidays are resting here. Containers, ornaments, gift sets and wax melts, all in one place. Open it whenever you miss them.</p>
+        <button class="pill" id="trunkBtn" type="button" aria-expanded="false" aria-controls="trunkIn">Open the trunk</button>
+      </div>
+      <div id="trunkIn" hidden></div>
+          </div>
+  </section>
 </main>
 
 <footer>
@@ -669,9 +669,10 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
   <a href="#melts">Wax Melts</a>
   <a href="#sachets">Wax Sachets</a>
       <a href="#path-2026">2026 · The Roots</a>
-  <a href="#christmas-trunk">The Christmas Trunk</a>
+  
       <a href="#why">Why Navia?</a>
       <a href="#shipping-returns">Shipping &amp; Returns</a>
+      <a href="#christmas-trunk">The Christmas Trunk</a>
       <a href="https://www.instagram.com/naviamimi_luz/" target="_blank" rel="noopener">Instagram · @naviamimi_luz</a>
     </nav>
     <div class="policy-links" aria-label="Shopify store policies"><a href="https://navia-art.myshopify.com/policies/shipping-policy" target="_blank" rel="noopener">Shipping &amp; delivery</a><a href="https://navia-art.myshopify.com/policies/refund-policy" target="_blank" rel="noopener">Returns &amp; refunds</a><a href="https://navia-art.myshopify.com/policies/privacy-policy" target="_blank" rel="noopener">Privacy</a></div>
@@ -830,7 +831,7 @@ document.querySelectorAll('.path').forEach((sec,si)=>{const g=sec.querySelector(
     x.globalAlpha=1;if(!still)requestAnimationFrame(draw)}
   size();addEventListener('load',size);let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0){w0=innerWidth;size()}});new ResizeObserver(()=>{if(Math.abs(sec.clientHeight-H)>4)size()}).observe(sec);
   new IntersectionObserver(e=>{const n=e[0].isIntersecting;if(n&&!on){on=true;requestAnimationFrame(draw)}on=n}).observe(sec);if(still)addEventListener('scroll',()=>requestAnimationFrame(draw),{passive:true})});
-const meltsRow=document.getElementById('melts'); const sachetsSection=document.getElementById('sachets'); if(sachetsSection)$('#christmas-trunk').after(sachetsSection);
+const meltsRow=document.getElementById('melts'); const sachetsSection=document.getElementById('sachets'); if(sachetsSection)$('#path-2026').after(sachetsSection);
 
 let lastProductTrigger=null;
 document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c){lastProductTrigger=c;openSheet(+c.dataset.i)}});
