@@ -395,7 +395,7 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
 #sachets{margin-top:0}
 #menu{overflow-y:auto;justify-content:safe center;padding-top:24px;padding-bottom:24px}#menu a{font-size:clamp(23px,3.5vh,38px);line-height:1.25;padding-top:0;padding-bottom:0}
 /* The fern path */
-.journey{position:relative;z-index:2;height:225vh;margin:0;background:#566955}.journey.still{height:auto}
+.journey{position:relative;z-index:2;height:170vh;margin:0;background:#566955}.journey.still{height:auto}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(85% 58% at 50% 54%,#889b82,#788b73 38%,#566955 78%,#4a5b49)}
 .walking .dock{opacity:0;pointer-events:none;transition:opacity .3s}
 .door{position:absolute;left:50%;top:58%;width:max(120vw,min(860px,86vh));max-width:none;transform:translate(-50%,-50%) scale(.34);opacity:.3;-webkit-mask:radial-gradient(50% 50% at 50% 50%,#000 66%,transparent 100%);mask:radial-gradient(50% 50% at 50% 50%,#000 66%,transparent 100%);will-change:transform}@media(min-width:700px){.door{width:min(980px,112vh)}}
@@ -404,7 +404,7 @@ body:after{opacity:.015;animation:none}#glow{display:none}header.solid,#menu{bac
 .cap1{top:34%}.cap1 p,.cap2{font-family:var(--serif);font-style:italic;font-size:clamp(46px,12vw,84px);line-height:1.02}.cap1 span{display:block;font-size:17px;margin-top:14px}.cap1 i{display:block;width:1px;height:54px;margin:22px auto 0;background:linear-gradient(#f0d9a8,transparent);animation:drip 1.9s ease-in-out infinite}
 .cap2{top:16%;opacity:0;font-size:clamp(38px,9.500vw,70px)}
 .cap3{top:max(84px,9.500%);opacity:0}.cap3 .yr{display:block;font-family:var(--serif);font-size:clamp(34px,8vw,54px);letter-spacing:.22em;text-indent:.22em;color:#f0d9a8;line-height:1}.cap3 h2{font-family:var(--serif);font-weight:500;font-size:clamp(38px,9.800vw,76px);line-height:1.05;margin-top:8px}.cap3 p{font-family:var(--serif);font-style:italic;font-size:23px;color:#ecdcbd;margin-top:4px}
-.open-door{position:absolute;left:50%;bottom:max(44px,7%);transform:translateX(-50%);opacity:0;min-height:54px;padding:12px 32px;border:1.500px solid #f0e2c4;border-radius:999px;background:#35442fe6;color:#f7eedb;font-family:var(--serif);font-size:23px;white-space:nowrap}.open-door:hover{background:#26391d}
+.open-door{position:absolute;left:50%;bottom:calc(max(68px,8.5%) + env(safe-area-inset-bottom));transform:translateX(-50%);opacity:0;min-height:54px;padding:12px 32px;border:1.500px solid #f0e2c4;border-radius:999px;background:#35442fe6;color:#f7eedb;font-family:var(--serif);font-size:23px;white-space:nowrap}.open-door:hover{background:#26391d}
 .warm{position:absolute;inset:0;background:radial-gradient(circle at 50% 56%,#fff1cf,#f0d3a0 60%,#ecdfca);opacity:0;pointer-events:none}.opening .warm{opacity:1;transition:opacity 1s .55s ease-in}.opening .cap3,.opening .open-door,.opening #ferns{opacity:0!important;transition:opacity .4s}
 /* The Secret Garden */
 .straight{position:absolute;z-index:6;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:13px 16px;font-size:14px;color:#efe3c8;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#efe3c877;white-space:nowrap;text-shadow:0 1px 8px #000}.opening .straight{opacity:0}
@@ -633,7 +633,7 @@ footer nav{display:grid!important;grid-template-columns:1fr 1fr;gap:0 20px}foote
     <div class="stage" id="stage">
       <img class="door" id="door" src="img/garden-door-night.webp" alt="A stone arch covered in wisteria, its wooden door open to a sunny garden path">
       <canvas id="ferns" aria-hidden="true"></canvas>
-      <div class="cap1" id="cap1"><p>Walk softly.</p><span>Slide down, the ferns will open</span><i aria-hidden="true"></i></div>
+      <div class="cap1" id="cap1"><p>Walk softly.</p><span>The ferns open for you</span><i aria-hidden="true"></i></div>
       <p class="cap2" id="cap2">Follow the light.</p>
       <div class="cap3" id="cap3"><span class="yr">2027</span><h2>Welcome to my <em>home</em></h2><p>Bienvenido a mi casa</p></div>
       <button class="open-door" id="openDoor" type="button">Come in <span aria-hidden="true">→</span></button>
@@ -991,7 +991,7 @@ let vis=false,inn=false;const run=()=>{const w=vis&&inn;if(w&&!on){on=true;size(
 const dawn=()=>{inn=true;run();if(still)return;sc.classList.add('dark');sc.classList.remove('dawn');void sc.offsetWidth;done=false;t0=performance.now()-800;sc.classList.add('dawn');sc.classList.remove('dark')},rest=()=>{inn=false;run()};
 if(!still){sc.classList.add('dark');done=false}
 new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;run()}).observe($('#stage'));return{dawn,rest}})();
-/* ---------- The fern path: scrolling walks you through it ---------- */
+/* ---------- The fern path: it walks by itself to the door (WALK seconds); scrolling only hurries it ---------- */
 (()=>{const sec=$('#journey'),st=$('#stage'),cv=$('#ferns'),x=cv.getContext('2d'),door=$('#door'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const load=u=>{const m=new Image();m.src=u;return m},F=[0,1,2].map(k=>load(`img/fern-${k}.webp`)),N=[0,1,2].map(k=>load(`img/fern-near-${k}.webp`)),FA=[];
 let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
@@ -1000,11 +1000,11 @@ const PATH=[...Array(150)].map(()=>({x:R()*2-1,d:R()*8,r:.35+R(),a:.25+R()*.5,c:
 const DUST=[...Array(110)].map(()=>({x:R()*2-1,y:R()*2-1,d:R()*12,p:R()*6.3,r:.6+R()**2*2.4}));
 const glow=document.createElement('canvas');glow.width=glow.height=64;{const d=glow.getContext('2d'),g=d.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,250,228,1)');g.addColorStop(.18,'rgba(255,226,150,.8)');g.addColorStop(.5,'rgba(240,180,90,.16)');g.addColorStop(1,'rgba(240,170,80,0)');d.fillStyle=g;d.fillRect(0,0,64,64)}
 const FRAME=[[-1,0,-.62,.46,.03,1.05],[-1,2,-.15,.38,-.02,1.07],[1,2,-.60,.48,.03,1.05],[1,1,-.12,.36,-.02,1.08]];
-let W,H,D,on=false,cp=0,trail=[];
+const WALK=3.4;let W,H,D,on=false,cp=0,trail=[],auto=0,last=0;
 function size(){W=st.clientWidth;H=st.clientHeight;D=Math.min(devicePixelRatio||1,W>900?1.2:1.5);cv.width=W*D;cv.height=H*D}
 function star(px,py,s,a){x.save();x.translate(px,py);x.globalAlpha=a;x.globalCompositeOperation='lighter';x.drawImage(glow,-s*3.2,-s*3.2,s*6.4,s*6.4);x.fillStyle='#fffbe8';x.beginPath();for(let k=0;k<8;k++){const q=k*Math.PI/4,l=k%2?s*.16:s;x[k?'lineTo':'moveTo'](Math.cos(q)*l,Math.sin(q)*l)}x.fill();x.restore()}
 function fairy(i,px,py,h,a,t){if(a<.01)return;const y0=py+Math.sin(t*1.1+i*2)*h*.10;[[0,0,.17],[-.55,.34,.10],[.62,-.22,.085]].forEach(([dx,dy,k],n)=>{const X=px+(dx+Math.sin(t*.7+n*2+i)*.12)*h,Y=y0+(dy+Math.cos(t*.6+n+i)*.10)*h;wingLight(x,X,Y,h*k,t,i*3+n,a*(n?.75:1));if(Math.random()<(n?.10:.28)*a)trail.push({x:X,y:Y,vx:(Math.random()-.5)*.25,vy:.05+Math.random()*.22,l:1,r:.35+Math.random()*.7})})}
-function draw(ms){if(!on)return;const t=ms/1000,b=sec.getBoundingClientRect(),raw=still?1:clamp(-b.top/(H*.94));cp+=(raw-cp)*(still?1:.075);const p=cp;
+function draw(ms){if(!on)return;const t=ms/1000,b=sec.getBoundingClientRect(),dt=Math.min(.05,last?t-last:0);last=t;if(b.top<H*.5)auto=Math.min(1,auto+dt/WALK);const raw=still?1:Math.max(auto,clamp(-b.top/(H*.55)));cp+=(raw-cp)*(still?1:1-Math.exp(-dt*7));const p=cp;
   const cam=p*11.4,arr=ease(.62,.93,p);
   door.style.transform=`translate(-50%,-50%) scale(${.34+.10*ease(0,.6,p)+.56*arr})`;door.style.opacity=.30+.70*ease(.15,.85,p);
   x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);const B=Math.min(W,H*.9),hor=H*.56;
@@ -1022,13 +1022,18 @@ function draw(ms){if(!on)return;const t=ms/1000,b=sec.getBoundingClientRect(),ra
   x.globalCompositeOperation='lighter';trail=trail.filter(u=>(u.l-=.014)>0);if(trail.length>260)trail.splice(0,trail.length-260);for(const u of trail){u.x+=u.vx;u.y+=u.vy;u.vy+=.012;const z=u.r*3.4*(.4+u.l);x.globalAlpha=u.l*.9;x.drawImage(glow,u.x-z,u.y-z,z*2,z*2)}x.globalCompositeOperation='source-over';x.globalAlpha=1;
   $('#cap1').style.opacity=1-ease(.03,.12,p);const c2=ease(.24,.32,p)*(1-ease(.5,.58,p));$('#cap2').style.opacity=c2;const c3=ease(.84,.94,p);$('#cap3').style.opacity=c3;$('#cap3').style.transform=`translateY(${(1-c3)*18}px)`;const od=$('#openDoor');od.style.opacity=c3;od.style.pointerEvents=c3>.6?'auto':'none';od.tabIndex=c3>.6?0:-1;
   if(still)return;requestAnimationFrame(draw)}
-size();addEventListener('resize',size);new IntersectionObserver(e=>{const v=e[0].isIntersecting;document.body.classList.toggle('walking',v);if(v&&!on){on=true;requestAnimationFrame(draw)}on=v}).observe(sec);
+size();addEventListener('resize',size);new IntersectionObserver(e=>{const v=e[0].isIntersecting;document.body.classList.toggle('walking',v);last=0;if(!v&&e[0].boundingClientRect.top>0&&!inside())auto=cp=0;if(v&&!on){on=true;requestAnimationFrame(draw)}on=v}).observe(sec);
 if(still){sec.classList.add('still');[...F,...N,...FA].forEach(m=>m.onload=()=>requestAnimationFrame(draw))}
 let timer=0,sing=0;const inside=()=>st.classList.contains('in');
 const open=()=>{if(inside())return;clearTimeout(timer);st.classList.add('opening','in');if(!still){door.style.transformOrigin='57% 50%';door.style.transition='transform 1.3s cubic-bezier(.45,0,.7,.7)';on=false;requestAnimationFrame(()=>door.style.transform='translate(-50%,-50%) scale(2.6)')}garden.dawn();sing=setTimeout(()=>{st.classList.add('formed');dispatchEvent(new Event('scroll'))},2000);timer=setTimeout(()=>{st.classList.remove('opening');door.style.transition='';door.style.transformOrigin=''},1400);dispatchEvent(new Event('scroll'))};
 const close=()=>{if(!inside())return;clearTimeout(timer);clearTimeout(sing);st.classList.remove('opening','in','formed');door.style.transition='';door.style.transformOrigin='';garden.rest();if(!on&&!still){on=true;requestAnimationFrame(draw)}setTimeout(()=>dispatchEvent(new Event('scroll')))};
-addEventListener('scroll',()=>{if(!still&&inside()&&-sec.getBoundingClientRect().top/st.clientHeight<.72)close()},{passive:true});
-const walkIn=()=>{if(!still)scrollTo({top:sec.getBoundingClientRect().top+scrollY+st.clientHeight*1.12,behavior:'instant'});if(window.gardenChime)gardenChime();open()};$('#openDoor').onclick=walkIn;
+addEventListener('scroll',()=>{if(!still&&inside()&&-sec.getBoundingClientRect().top/st.clientHeight<.2)close()},{passive:true});
+const walkIn=()=>{if(!still)scrollTo({top:sec.getBoundingClientRect().top+scrollY+(sec.offsetHeight-st.clientHeight)*.9,behavior:'instant'});if(window.gardenChime)gardenChime();open()};$('#openDoor').onclick=walkIn;
+/* if the visitor stops with the path half in view, it settles into place by itself, once per visit to it */
+if(!still){let idle=0,py=scrollY,down=false,held=false,hand=0,set=false;const mark=()=>hand=performance.now();
+addEventListener('touchstart',()=>{held=true;mark()},{passive:true});for(const n of['touchend','touchcancel'])addEventListener(n,()=>{held=false;mark();wait()},{passive:true});addEventListener('wheel',mark,{passive:true});
+const wait=()=>{clearTimeout(idle);idle=setTimeout(()=>{const r=sec.getBoundingClientRect().top;if(held||set||!down||performance.now()-hand>4000||r<=2||r>st.clientHeight*.5)return;set=true;scrollTo({top:scrollY+r,behavior:'smooth'})},130)};
+addEventListener('scroll',()=>{if(Math.abs(scrollY-py)>1)down=scrollY>py;py=scrollY;if(sec.getBoundingClientRect().top>st.clientHeight)set=false;wait()},{passive:true})}
 /* touching the door itself opens it too */
 st.addEventListener('click',e=>{if(!inside()&&(still||cp>.6)&&!e.target.closest('a,button'))walkIn()});
 })();
